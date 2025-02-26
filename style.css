@@ -1,0 +1,85 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-image: url(Imagenes/cielo.jpg);
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+header {
+    background-color: #333;
+    color: #fff;
+    padding: 10px 0;
+    text-align: center;
+}
+
+.hover {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    display: flex; /* Usamos flexbox */
+    justify-content: space-around; /* Espacia los elementos uniformemente */
+    background-color: #333;
+}
+
+.hover li {
+    flex-grow: 1; /* Hace que cada elemento ocupe el mismo espacio */
+    text-align: center; /* Centra el texto dentro del <li> */
+}
+
+.hover li a {
+    display: block;
+    color: white;
+    padding: 14px 0;
+    text-decoration: none;
+    width: 100%; /* Asegura que el enlace use todo el ancho del <li> */
+}
+
+.hover li a:hover {
+    background-color: #111;
+}
+
+.container {
+    padding: 20px;
+}
+
+.extra{
+    color: white; /* Cambia el color del texto a blanco */
+    font-family: 'Poppins', sans-serif; /* Aplica la fuente Poppins */
+    padding: 20px;
+}
+
+.hero {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.hero img {
+    max-width: 100%;
+    height: auto;
+}
+
+.content {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+}
+
+.content div {
+    background-color: #fff;
+    padding: 20px;
+    margin: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    flex: 1 1 300px;
+}
+
+footer {
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    padding: 10px 0;
+    position: fixed;
+    width: 100%;
+    bottom: 0;
+}
