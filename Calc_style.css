@@ -22,7 +22,7 @@ body {
     font-size: 18px;
     border: 1px solid #ccc;
     border-radius: 5px;
-    background-color: #f9f9f9;
+    background-color: #99ff8a;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); 
 }
 .buttons {
@@ -36,9 +36,45 @@ body {
     border: none;
     border-radius: 5px;
     cursor: pointer;
-    background-color: #f9f9f9;
+    background-color: #e7e7e7;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+.buttonc {
+    padding: 20px;
+    font-size: 18px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: #e53a3a;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+.buttoni {
+    padding: 20px;
+    font-size: 18px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: #2f43b4;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+.buttono{
+    padding: 20px;
+    font-size: 18px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: #8ed667;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 }
 .button:hover {
-    background-color: #e0e0e0;
+    background-color: #f9f9f9;
+}
+.buttonc:hover {
+    background-color: #ff3c3c;
+}
+.buttoni:hover {
+    background-color: #1f4fff;
+}
+.buttono:hover {
+    background-color: #8ef357;
 }
