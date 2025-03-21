@@ -1,41 +1,82 @@
 let display = document.getElementById('display');
-        let currentOperation = null;
-        let firstOperand = null;
+let currentOperation = null;
+let firstOperand = null;
+let resultDisplayed = false; // Nueva variable para controlar cuándo se muestra un resultado
 
-        function appendNumber(number) {
-            display.value += number;
-        }
+function appendNumber(number) {
+    if (resultDisplayed) {
+        display.value = '';
+        resultDisplayed = false;
+    }
 
-        function setOperation(operation) {
-            firstOperand = parseFloat(display.value);
-            currentOperation = operation;
-            display.value = '';
-        }
+    if (number === '.' && display.value.includes('.')) return;
 
-        function calculateResult() {
-            let secondOperand = parseFloat(display.value);
-            let result = 0;
-            switch (currentOperation) {
-                case '+':
-                    result = firstOperand + secondOperand;
-                    break;
-                case '-':
-                    result = firstOperand - secondOperand;
-                    break;
-                case '*':
-                    result = firstOperand * secondOperand;
-                    break;
-                case '/':
-                    result = firstOperand / secondOperand;
-                    break;
+    display.value += number;
+}
+
+function setOperation(operation) {
+    if (firstOperand === null) {
+        firstOperand = parseFloat(display.value) || 0;
+    } else if (currentOperation) {
+        calculateResult();
+    }
+    
+    currentOperation = operation;
+    display.value = '';
+}
+
+function calculateResult() {
+    let secondOperand = parseFloat(display.value) || 0;
+    let result = firstOperand;
+
+    switch (currentOperation) {
+        case '+':
+            result += secondOperand;
+            break;
+        case '-':
+            result -= secondOperand;
+            break;
+        case '*':
+            result *= secondOperand;
+            break;
+        case '/':
+            if (secondOperand !== 0) {
+                result /= secondOperand;
+            } else {
+                alert("Error: División por cero");
+                clearDisplay();
+                return;
             }
-            display.value = result;
-            currentOperation = null;
-            firstOperand = null;
-        }
+            break;
+        default:
+            result = firstOperand !== null ? firstOperand : secondOperand;
+            break;
+    }
 
-        function clearDisplay() {
-            display.value = '';
-            currentOperation = null;
-            firstOperand = null;
-        }
+    display.value = result;
+    firstOperand = result; 
+    currentOperation = null; 
+    resultDisplayed = true;
+}
+
+function clearDisplay() {
+    display.value = '';
+    currentOperation = null;
+    firstOperand = null;
+    resultDisplayed = false;
+}
+
+function clearNumber() {
+    display.value = display.value.slice(0, -1);
+}
+
+function clearOperant() {
+    if (currentOperation === null) {
+        // Si no hay operación activa, borra el primer operando
+        firstOperand = null;
+        display.value = '';
+    } else {
+        // Si hay una operación activa, borra el segundo operando
+        display.value = '';
+    }
+}
